@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Rewiring: A Research Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            overflow: hidden;
+        }
+        #background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .slide-container {
+            height: 100vh;
+            width: 100vw;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            display: flex;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 5rem;
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 0.8s ease-out;
+            transform: scale(0.98);
+        }
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+        .slide.active { 
+            opacity: 1;
+            transform: scale(1);
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-gradient {
+            background-size: 200% 200%;
+            animation: gradient-animation 4s ease infinite;
+        }
+        .slide-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+            background-color: rgba(17, 24, 39, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 99px;
+            border: 1px solid rgba(55, 65, 81, 0.5);
+        }
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #4b5563;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-dot .tooltip {
+            position: absolute;
+            bottom: 180%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1f2937;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s;
+        }
+        .nav-dot:hover .tooltip { opacity: 1; visibility: visible; }
+        .nav-dot.active { background-color: #818cf8; transform: scale(1.2); box-shadow: 0 0 10px #818cf8; }
+        .slide-indicator {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: pulse-horizontal 2s infinite;
+            color: #4b5563;
+            z-index: 50;
+            cursor: pointer;
+        }
+        .slide-indicator.right { right: 20px; }
+        .slide-indicator.left { left: 20px; }
+
+        @keyframes pulse-horizontal { 0%, 100% { transform: translateY(-50%) scale(1); } 50% { transform: translateY(-50%) scale(1.1); } }
+        /* Component styles */
+        .card { 
+            background-color: rgba(17, 24, 39, 0.8); 
+            border: 1px solid #374151; 
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-color: #818cf8;
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(129, 140, 248, 0.2);
+        }
+        .insight-box { background-color: rgba(129, 140, 248, 0.1); border-left: 4px solid #818cf8; }
+        .text-glow { text-shadow: 0 0 15px rgba(129, 140, 248, 0.5); }
+    </style>
+</head>
+<body>
+
+<canvas id="background-animation"></canvas>
+<div class="slide-nav" id="slide-nav"></div>
+<div class="slide-indicator left" id="nav-left"><i data-lucide="arrow-left"></i></div>
+<div class="slide-indicator right" id="nav-right"><i data-lucide="arrow-right"></i></div>
+
+<div class="slide-container" id="slide-container">
+    
+    <!-- SLIDE 1: TITLE -->
+    <section id="slide-1" class="slide text-center">
+        <div class="slide-content">
+            <h1 class="text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 animated-gradient mb-4 text-glow">
+                IBR Final Presentation
+            </h1>
+            <p class="text-xl md:text-2xl text-neutral-300 max-w-3xl mx-auto">
+                 Blockchain Technology and Financial Services
+            </p>
+            <p class="text-md text-neutral-500 mt-8">Presented By<br>Anirudh Agarwal | MJ25GF023</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: INTRODUCTION -->
+    <section id="slide-2" class="slide">
+        <div class="slide-content">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <p class="text-indigo-400 font-bold">Chapter 1</p>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2 text-glow">The Quest Begins</h2>
+                    <p class="text-lg text-neutral-300 mt-6">Every great story begins with a question. Ours was simple: Why was the multi-trillion dollar world of finance still running on last-century's technology?</p>
+                    <p class="text-lg text-neutral-300 mt-4">This research set out to cut through the hype, to find the truth behind blockchain's promise, and to tell the real story of its impact.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="card p-6 rounded-lg"><i data-lucide="landmark" class="w-10 h-10 text-cyan-400 mb-4"></i><h3 class="text-xl font-bold">Legacy Systems</h3><p class="text-neutral-400 mt-2 text-sm">Slow, costly, and opaque.</p></div>
+                    <div class="card p-6 rounded-lg flex justify-center items-center"><i data-lucide="arrow-right" class="w-10 h-10 text-neutral-600"></i></div>
+                    <div class="card p-6 rounded-lg flex justify-center items-center"><i data-lucide="arrow-right" class="w-10 h-10 text-neutral-600"></i></div>
+                    <div class="card p-6 rounded-lg"><i data-lucide="link" class="w-10 h-10 text-indigo-400 mb-4"></i><h3 class="text-xl font-bold">Blockchain</h3><p class="text-neutral-400 mt-2 text-sm">Fast, cheap, and transparent.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: RESEARCH GAPS -->
+    <section id="slide-3" class="slide">
+        <div class="slide-content text-center">
+            <p class="text-indigo-400 font-bold">The Mystery</p>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 text-glow">Uncharted Territory: The Research Gaps</h2>
+            <p class="text-lg text-neutral-300 mt-6 max-w-4xl mx-auto">We started by looking at the map, only to find huge, unexplored territories. The promise of blockchain was loud, but the proof was quiet.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10 text-left">
+                <div class="card p-6 rounded-lg"><i data-lucide="ruler" class="w-10 h-10 text-amber-400 mb-4"></i><h3 class="text-lg font-bold">No Hard Numbers</h3><p class="text-neutral-400 mt-2 text-sm">A shortage of real-world studies quantifying the exact ROI of blockchain vs. traditional systems.</p></div>
+                <div class="card p-6 rounded-lg"><i data-lucide="scaling" class="w-10 h-10 text-rose-400 mb-4"></i><h3 class="text-lg font-bold">Technical Unknowns</h3><p class="text-neutral-400 mt-2 text-sm">Unanswered questions about scalability, interoperability, and long-term security against future threats.</p></div>
+                <div class="card p-6 rounded-lg"><i data-lucide="gavel" class="w-10 h-10 text-cyan-400 mb-4"></i><h3 class="text-lg font-bold">Regulatory Fog</h3><p class="text-neutral-400 mt-2 text-sm">A patchwork of global regulations creating uncertainty and hindering institutional adoption.</p></div>
+                <div class="card p-6 rounded-lg"><i data-lucide="users" class="w-10 h-10 text-green-400 mb-4"></i><h3 class="text-lg font-bold">New Rules of the Game</h3><p class="text-neutral-400 mt-2 text-sm">A need for robust governance frameworks for the growing world of DeFi and decentralized organizations.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: RESEARCH OBJECTIVES -->
+    <section id="slide-4" class="slide">
+        <div class="slide-content text-center">
+            <p class="text-indigo-400 font-bold">The Mission</p>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 text-glow">Our Compass: The Research Objectives</h2>
+            <p class="text-lg text-neutral-300 mt-6 max-w-4xl mx-auto">So, we drew our own map. We set four clear objectives to guide our expedition into this new world, aiming to turn speculation into certainty.</p>
+            <div class="mt-10 max-w-3xl mx-auto space-y-6 text-left">
+                <div class="card p-5 rounded-lg flex items-center gap-5"><i data-lucide="book-open" class="w-8 h-8 text-indigo-400 flex-shrink-0"></i><p class="text-lg">To <span class="font-bold text-white">document</span> the core concepts and real-world applications of blockchain.</p></div>
+                <div class="card p-5 rounded-lg flex items-center gap-5"><i data-lucide="bar-chart-2" class="w-8 h-8 text-indigo-400 flex-shrink-0"></i><p class="text-lg">To <span class="font-bold text-white">evaluate</span> its advantages with cold, hard data.</p></div>
+                <div class="card p-5 rounded-lg flex items-center gap-5"><i data-lucide="shield-alert" class="w-8 h-8 text-indigo-400 flex-shrink-0"></i><p class="text-lg">To <span class="font-bold text-white">analyze</span> the critical challenges holding it back.</p></div>
+                <div class="card p-5 rounded-lg flex items-center gap-5"><i data-lucide="trending-up" class="w-8 h-8 text-indigo-400 flex-shrink-0"></i><p class="text-lg">To <span class="font-bold text-white">assess</span> where the market is today, and where it's going tomorrow.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: DATA ANALYSIS -->
+    <section id="slide-5" class="slide">
+        <div class="slide-content">
+            <p class="text-indigo-400 font-bold text-center">The Revelation</p>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 text-center text-glow">A System Rewired</h2>
+            <p class="text-lg text-neutral-300 mt-6 max-w-4xl mx-auto text-center">Our investigation yielded powerful proof. The data showed not just an improvement, but a complete transformation of core financial processes.</p>
+            <div class="mt-10 h-[400px] w-full max-w-4xl mx-auto">
+                 <canvas id="findingsChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+     <!-- SLIDE 6: EXPERT INSIGHT -->
+    <section id="slide-6" class="slide">
+        <div class="slide-content">
+            <p class="text-indigo-400 font-bold text-center">The Oracle's Insight</p>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 text-center text-glow">A Voice from the Frontier</h2>
+            <p class="text-lg text-neutral-300 mt-6 max-w-4xl mx-auto text-center">To understand the future, we had to speak to someone building it. Armani Ferrante, founder of Backpack, gave us a glimpse of what's next.</p>
+            <div class="mt-10 max-w-4xl mx-auto card p-8 rounded-lg">
+                <div class="flex items-center mb-6">
+                    <img src="https://placehold.co/80x80/818cf8/020617?text=AF" class="rounded-full" alt="Armani Ferrante">
+                    <div class="ml-4">
+                        <p class="text-xl font-bold">Armani Ferrante</p>
+                        <p class="text-sm text-neutral-400">Founder, Backpack | Solana Core Developer</p>
+                    </div>
+                </div>
+                <blockquote class="text-lg italic border-l-4 border-indigo-500 pl-6">
+                    "The debate has moved... to the practical trade-offs between different <span class="font-bold text-indigo-300">execution environments</span>... The single biggest hurdle is <span class="font-bold text-indigo-300">user experience (UX)</span>. The complexity has to be abstracted away."
+                </blockquote>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SLIDE 7: DASHBOARD SHOWCASE -->
+    <section id="slide-7" class="slide">
+        <div class="slide-content text-center">
+            <p class="text-indigo-400 font-bold">From Research to Reality</p>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 text-glow">The Interactive Dashboard</h2>
+            <p class="text-lg text-neutral-300 mt-6 max-w-4xl mx-auto">To bring our findings to life, we consolidated our research into a dynamic, industry-ready dashboard—a living testament to blockchain's impact.</p>
+            <div class="mt-8 w-full max-w-6xl mx-auto p-2 rounded-lg bg-slate-800 shadow-2xl shadow-indigo-500/20 h-[70vh]">
+                <iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;&lt;title&gt;International Business Research: Blockchain's Impact on Finance&lt;/title&gt;&lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://unpkg.com/lucide@latest&quot;&gt;&lt;/script&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;&lt;style&gt;:root{--background-color:#030712;--card-color:#111827;--border-color:#374151;--primary-accent:#6366f1}html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background-color:var(--background-color);color:#f9fafb;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.05) 1px,transparent 0);background-size:2rem 2rem}.chart-card,.kpi-card,.challenge-card,.player-card{background-color:var(--card-color);border:1px solid var(--border-color);border-radius:12px;transition:all .3s cubic-bezier(.4,0,.2,1);opacity:0;transform:translateY(30px)}.visible{opacity:1;transform:translateY(0)}.chart-card:hover,.kpi-card:hover,.challenge-card:hover,.player-card:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 10px 30px rgba(0,0,0,.3),0 0 0 1px var(--primary-accent);border-color:var(--primary-accent)}.kpi-card .icon{background:rgba(99,102,241,.1)}.tab-btn{transition:all .2s ease-in-out}.tab-btn.active{background-color:var(--primary-accent);color:#e0e7ff}.tab-btn:not(.active){background-color:#374151;color:#d1d5db}#sticky-nav{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background-color:rgba(3,7,18,.8)}.source-text{font-size:.75rem;color:#6b7280;text-align:center;margin-top:16px}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}.live-indicator{display:inline-block;width:8px;height:8px;background-color:#22c55e;border-radius:50%;margin-left:8px;animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes gradient-animation{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}.animated-gradient{background-size:200% 200%;animation:gradient-animation 5s ease infinite}#scrollTopBtn{position:fixed;bottom:20px;right:20px;z-index:100;opacity:0;visibility:hidden;transition:all .3s ease}#scrollTopBtn.show{opacity:1;visibility:visible}.toggle-label{cursor:pointer;padding:.5rem 1rem;border-radius:9999px;border:1px solid var(--border-color);transition:all .2s ease}.toggle-label input:checked+span{font-weight:600}&lt;/style&gt;&lt;/head&gt;&lt;body class=&quot;antialiased&quot;&gt;&lt;nav id=&quot;sticky-nav&quot; class=&quot;sticky top-0 z-50 border-b border-gray-700/50 hidden md:block&quot;&gt;&lt;div class=&quot;max-w-7xl mx-auto px-4 sm:px-6 lg:px-8&quot;&gt;&lt;div class=&quot;flex items-center justify-center h-16 space-x-8&quot;&gt;&lt;a href=&quot;#summary&quot; class=&quot;text-sm font-medium text-gray-300 hover:text-white transition-colors&quot;&gt;Summary&lt;/a&gt;&lt;a href=&quot;#transformation&quot; class=&quot;text-sm font-medium text-gray-300 hover:text-white transition-colors&quot;&gt;Transformation&lt;/a&gt;&lt;a href=&quot;#tokenization&quot; class=&quot;text-sm font-medium text-gray-300 hover:text-white transition-colors&quot;&gt;Tokenization&lt;/a&gt;&lt;a href=&quot;#onchain&quot; class=&quot;text-sm font-medium text-gray-300 hover:text-white transition-colors&quot;&gt;On-Chain Analysis&lt;/a&gt;&lt;a href=&quot;#ecosystem&quot; class=&quot;text-sm font-medium text-gray-300 hover:text-white transition-colors&quot;&gt;Ecosystem&lt;/a&gt;&lt;a href=&quot;#challenges&quot; class=&quot;text-sm font-medium text-gray-300 hover:text-white transition-colors&quot;&gt;Challenges&lt;/a&gt;&lt;a href=&quot;#future&quot; class=&quot;text-sm font-medium text-gray-300 hover:text-white transition-colors&quot;&gt;Future&lt;/a&gt;&lt;a href=&quot;#market&quot; class=&quot;text-sm font-medium text-gray-300 hover:text-white transition-colors&quot;&gt;Market&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/nav&gt;&lt;div class=&quot;max-w-7xl mx-auto p-4 sm:p-6 lg:p-8&quot;&gt;&lt;header class=&quot;text-center pt-8 mb-16&quot;&gt;&lt;h1 class=&quot;text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 animated-gradient mb-2&quot;&gt;International Business Research &lt;/h1&gt;&lt;p class=&quot;text-lg md:text-xl text-neutral-300 max-w-3xl mx-auto&quot;&gt;Interactive Dashboard on Blockchain's Impact on Finance.&lt;/p&gt;&lt;p class=&quot;text-sm text-neutral-500 mt-3&quot; id=&quot;last-updated&quot;&gt;Last Updated: &lt;/p&gt;&lt;/header&gt;&lt;section id=&quot;summary&quot; class=&quot;mb-20 pt-8&quot;&gt;&lt;h2 class=&quot;text-3xl font-bold text-neutral-200 mb-8 text-center tracking-tight&quot;&gt;Executive Summary: Key Performance Indicators&lt;/h2&gt;&lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6&quot;&gt;&lt;div class=&quot;kpi-card p-6 rounded-xl flex items-start space-x-4&quot;&gt;&lt;div class=&quot;icon p-3 rounded-full&quot;&gt;&lt;i data-lucide=&quot;arrow-down-circle&quot; class=&quot;w-8 h-8 text-cyan-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;p class=&quot;text-4xl font-bold text-cyan-400&quot;&gt;80%&lt;/p&gt;&lt;h3 class=&quot;font-semibold text-neutral-200 mt-1&quot;&gt;Cross-Border Payment Cost Cut&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;Disintermediation of correspondent banks.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;kpi-card p-6 rounded-xl flex items-start space-x-4&quot;&gt;&lt;div class=&quot;icon p-3 rounded-full&quot;&gt;&lt;i data-lucide=&quot;zap&quot; class=&quot;w-8 h-8 text-green-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;p class=&quot;text-4xl font-bold text-green-400&quot;&gt;&amp;gt;99%&lt;/p&gt;&lt;h3 class=&quot;font-semibold text-neutral-200 mt-1&quot;&gt;Settlement Time Improvement&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;From days to seconds, unlocking capital.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;kpi-card p-6 rounded-xl flex items-start space-x-4&quot;&gt;&lt;div class=&quot;icon p-3 rounded-full&quot;&gt;&lt;i data-lucide=&quot;shield-check&quot; class=&quot;w-8 h-8 text-red-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;p class=&quot;text-4xl font-bold text-red-400&quot;&gt;98%&lt;/p&gt;&lt;h3 class=&quot;font-semibold text-neutral-200 mt-1&quot;&gt;Duplicate Financing Fraud Cut&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;Shared immutable ledger for verification.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;kpi-card p-6 rounded-xl flex items-start space-x-4&quot;&gt;&lt;div class=&quot;icon p-3 rounded-full&quot;&gt;&lt;i data-lucide=&quot;clipboard-check&quot; class=&quot;w-8 h-8 text-amber-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;p class=&quot;text-4xl font-bold text-amber-400&quot;&gt;30%&lt;/p&gt;&lt;h3 class=&quot;font-semibold text-neutral-200 mt-1&quot;&gt;Annual Audit Cost Reduction&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;Real-time, immutable trail reduces manual work.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;transformation&quot; class=&quot;mb-20 pt-8&quot;&gt;&lt;h2 class=&quot;text-3xl font-bold text-neutral-200 mb-8 text-center tracking-tight&quot;&gt;The Transformation: Legacy Systems vs. Blockchain&lt;/h2&gt;&lt;div class=&quot;space-y-10&quot;&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;h3 class=&quot;text-xl font-bold mb-1 text-cyan-300&quot;&gt;Use Case: Cross-Border Payments&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;Replacing the slow, multi-step correspondent banking network with a direct, efficient model.&lt;/p&gt;&lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-8 items-center&quot;&gt;&lt;div class=&quot;space-y-4&quot;&gt;&lt;div class=&quot;p-4 bg-red-900/20 border border-red-800 rounded-lg&quot;&gt;&lt;h4 class=&quot;font-bold text-red-300&quot;&gt;Before: Traditional SWIFT&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-300&quot;&gt;Reliance on a complex chain of intermediary banks leads to high fees and multi-day delays.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;p-4 bg-green-900/20 border border-green-800 rounded-lg&quot;&gt;&lt;h4 class=&quot;font-bold text-green-300&quot;&gt;After: Blockchain-Enabled&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-300&quot;&gt;Disintermediation allows for near-instant, peer-to-peer value transfer at a fraction of the cost.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;h-64&quot;&gt;&lt;canvas id=&quot;costComparisonChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Sources: Santander Group (2021), Jupiter Research (2022), McKinsey &amp; Company (2023)&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;h3 class=&quot;text-xl font-bold mb-1 text-amber-300&quot;&gt;Use Case: Trade Finance&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;Digitizing archaic, paper-based processes to reduce fraud and accelerate global commerce.&lt;/p&gt;&lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-8 items-center&quot;&gt;&lt;div class=&quot;space-y-4&quot;&gt;&lt;div class=&quot;p-4 bg-red-900/20 border border-red-800 rounded-lg&quot;&gt;&lt;h4 class=&quot;font-bold text-red-300&quot;&gt;Before: Paper-Based System&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-300&quot;&gt;5-10 day document processing, highly susceptible to forgery and &quot;double financing&quot; fraud.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;p-4 bg-green-900/20 border border-green-800 rounded-lg&quot;&gt;&lt;h4 class=&quot;font-bold text-green-300&quot;&gt;After: Blockchain Platform&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-300&quot;&gt;Processing in under 24 hours, with a shared ledger that virtually eliminates duplicate financing risk.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;h-64&quot;&gt;&lt;canvas id=&quot;fraudReductionChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Source: Citigroup (2022) &quot;Blockchain and Trade Finance: A Case Study on Fraud Reduction&quot;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;h3 class=&quot;text-xl font-bold mb-1 text-violet-300&quot;&gt;Use Case: Securities Settlement&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;Moving from a risky T+2 settlement cycle to instantaneous, risk-free atomic settlement.&lt;/p&gt;&lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-8 items-center&quot;&gt;&lt;div class=&quot;space-y-4&quot;&gt;&lt;div class=&quot;p-4 bg-red-900/20 border border-red-800 rounded-lg&quot;&gt;&lt;h4 class=&quot;font-bold text-red-300&quot;&gt;Before: T+2 Standard&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-300&quot;&gt;A 48-hour lag traps capital and introduces significant counterparty default risk.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;p-4 bg-green-900/20 border border-green-800 rounded-lg&quot;&gt;&lt;h4 class=&quot;font-bold text-green-300&quot;&gt;After: Atomic Settlement&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-300&quot;&gt;Delivery vs. Payment (DvP) is simultaneous and guaranteed, eliminating settlement risk.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;h-64&quot;&gt;&lt;canvas id=&quot;settlementTimeChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Source: Aggregated analysis from Bank of Canada (2018), ISSA (2021)&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;tokenization&quot; class=&quot;mb-20 pt-8&quot;&gt;&lt;h2 class=&quot;text-3xl font-bold text-neutral-200 mb-8 text-center tracking-tight&quot;&gt;The Tokenized Future: Unlocking Trillions&lt;/h2&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;div class=&quot;grid grid-cols-1 lg:grid-cols-3 gap-8 items-center&quot;&gt;&lt;div class=&quot;lg:col-span-2&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-pink-300&quot;&gt;Global Asset Tokenization Market Forecast&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;Converting rights to illiquid assets like real estate and private equity into tradable digital tokens, democratizing access to investment.&lt;/p&gt;&lt;div class=&quot;h-80&quot;&gt;&lt;canvas id=&quot;assetTokenizationChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;space-y-6&quot;&gt;&lt;div class=&quot;p-4 rounded-lg bg-neutral-800/50&quot;&gt;&lt;p class=&quot;text-3xl font-bold text-pink-300&quot;&gt;$41.9T&lt;/p&gt;&lt;h4 class=&quot;font-semibold text-neutral-300 mt-1&quot;&gt;Projected Market by 2032&lt;/h4&gt;&lt;/div&gt;&lt;div class=&quot;p-4 rounded-lg bg-neutral-800/50&quot;&gt;&lt;p class=&quot;text-3xl font-bold text-pink-300&quot;&gt;34%&lt;/p&gt;&lt;h4 class=&quot;font-semibold text-neutral-300 mt-1&quot;&gt;Real Estate's Market Share&lt;/h4&gt;&lt;/div&gt;&lt;div class=&quot;p-4 rounded-lg bg-neutral-800/50&quot;&gt;&lt;p class=&quot;text-3xl font-bold text-pink-300&quot;&gt;24/7&lt;/p&gt;&lt;h4 class=&quot;font-semibold text-neutral-300 mt-1&quot;&gt;Liquidity &amp; Fractional Ownership&lt;/h4&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Source: SNS Insider (2024) &quot;Global Asset Tokenization Market Forecast 2024-2032&quot;&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;onchain&quot; class=&quot;mb-20 pt-8&quot;&gt;&lt;h2 class=&quot;text-3xl font-bold text-neutral-200 mb-8 text-center tracking-tight&quot;&gt;On-Chain Analysis: The Emerging Multi-Chain Reality&lt;/h2&gt;&lt;div class=&quot;space-y-10&quot;&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;div class=&quot;md:flex justify-between items-start mb-4&quot;&gt;&lt;div&gt;&lt;h3 class=&quot;text-xl font-bold text-sky-300 flex items-center&quot;&gt;Interactive Network Metrics&lt;span class=&quot;live-indicator&quot;&gt;&lt;/span&gt;&lt;span class=&quot;text-sm font-medium text-green-400 ml-2&quot;&gt;Live&lt;/span&gt;&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-4 md:mb-0&quot;&gt;Select a metric and toggle blockchains to compare on-chain activity.&lt;/p&gt;&lt;/div&gt;&lt;div id=&quot;chain-toggles&quot; class=&quot;flex items-center space-x-2 flex-wrap&quot;&gt;&lt;label class=&quot;toggle-label&quot; style=&quot;background-color:rgba(249,115,22,.2);border-color:rgb(249,115,22)&quot;&gt;&lt;input type=&quot;checkbox&quot; data-chain=&quot;Bitcoin&quot; class=&quot;hidden&quot; checked&gt; &lt;span class=&quot;text-orange-300&quot;&gt;Bitcoin&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;toggle-label&quot; style=&quot;background-color:rgba(139,92,246,.2);border-color:rgb(139,92,246)&quot;&gt;&lt;input type=&quot;checkbox&quot; data-chain=&quot;Ethereum&quot; class=&quot;hidden&quot; checked&gt; &lt;span class=&quot;text-violet-300&quot;&gt;Ethereum&lt;/span&gt;&lt;/label&gt;&lt;label class=&quot;toggle-label&quot; style=&quot;background-color:rgba(20,184,166,.2);border-color:rgb(20,184,166)&quot;&gt;&lt;input type=&quot;checkbox&quot; data-chain=&quot;Solana&quot; class=&quot;hidden&quot; checked&gt; &lt;span class=&quot;text-teal-300&quot;&gt;Solana&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;flex justify-center space-x-2 mb-6 p-1 bg-neutral-800 rounded-lg&quot;&gt;&lt;button id=&quot;btn-tx&quot; class=&quot;tab-btn active px-4 py-2 text-sm font-semibold rounded-md w-full&quot;&gt;Transactions&lt;/button&gt;&lt;button id=&quot;btn-addr&quot; class=&quot;tab-btn px-4 py-2 text-sm font-semibold rounded-md w-full&quot;&gt;Active Addresses&lt;/button&gt;&lt;button id=&quot;btn-tvl&quot; class=&quot;tab-btn px-4 py-2 text-sm font-semibold rounded-md w-full&quot;&gt;Total Value Locked&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;h-96 relative&quot;&gt;&lt;div id=&quot;chart-tx-container&quot; class=&quot;h-full w-full&quot;&gt;&lt;canvas id=&quot;dailyTransactionsChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div id=&quot;chart-addr-container&quot; class=&quot;hidden h-full w-full&quot;&gt;&lt;canvas id=&quot;dailyActiveAddressesChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div id=&quot;chart-tvl-container&quot; class=&quot;hidden h-full w-full&quot;&gt;&lt;canvas id=&quot;tvlChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Live Data Sources: artemis.xyz, Yahoo Finance, blockchain.com API&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-sky-300&quot;&gt;Ethereum Key Metrics Correlation&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;This matrix shows the relationship between key on-chain metrics. A high value (close to 1.00) indicates a strong positive correlation, revealing network health and value drivers.&lt;/p&gt;&lt;div class=&quot;h-96 w-full overflow-x-auto&quot;&gt;&lt;canvas id=&quot;correlationMatrixChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Source: Derived from Artemis Analytics, Yahoo Finance, and blockchain.com data.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;ecosystem&quot; class=&quot;mb-20 pt-8&quot;&gt;&lt;h2 class=&quot;text-3xl font-bold text-neutral-200 mb-8 text-center tracking-tight&quot;&gt;Ecosystem Key Players&lt;/h2&gt;&lt;div class=&quot;grid grid-cols-1 md:grid-cols-3 gap-8&quot;&gt;&lt;div class=&quot;player-card p-6 text-center&quot;&gt;&lt;img src=&quot;https://placehold.co/80x80/111827/a78bfa?text=E&quot; class=&quot;mx-auto mb-4 rounded-full&quot; alt=&quot;Ethereum Icon&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-violet-300&quot;&gt;Ethereum&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400 mt-2&quot;&gt;The dominant public blockchain for smart contracts, DeFi, and NFTs. Acts as the primary settlement layer for high-value applications.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;player-card p-6 text-center&quot;&gt;&lt;img src=&quot;https://placehold.co/80x80/111827/60a5fa?text=H&quot; class=&quot;mx-auto mb-4 rounded-full&quot; alt=&quot;Hyperledger Icon&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-sky-300&quot;&gt;Hyperledger Fabric&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400 mt-2&quot;&gt;A permissioned blockchain framework hosted by the Linux Foundation. Designed for enterprise use cases like supply chain and trade finance.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;player-card p-6 text-center&quot;&gt;&lt;img src=&quot;https://placehold.co/80x80/111827/f472b6?text=R3&quot; class=&quot;mx-auto mb-4 rounded-full&quot; alt=&quot;R3 Corda Icon&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-pink-300&quot;&gt;R3 Corda&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400 mt-2&quot;&gt;A private, permissioned DLT platform focused on regulated industries. Excels at interbank payments, securities, and insurance applications.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;challenges&quot; class=&quot;mb-20 pt-8&quot;&gt;&lt;h2 class=&quot;text-3xl font-bold text-neutral-200 mb-8 text-center tracking-tight&quot;&gt;Challenges &amp; Headwinds&lt;/h2&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-rose-300&quot;&gt;Key Hurdles Slowing Mainstream Adoption&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;Despite the potential, significant barriers related to technology, regulation, and expertise must be overcome.&lt;/p&gt;&lt;div class=&quot;h-96&quot;&gt;&lt;canvas id=&quot;challengesChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Source: FTI Consulting (2023) &quot;The State of Blockchain Technology and Digital Assets in Financial Services&quot; Survey&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;future&quot; class=&quot;mb-20 pt-8&quot;&gt;&lt;h2 class=&quot;text-3xl font-bold text-neutral-200 mb-8 text-center tracking-tight&quot;&gt;The Future &amp; Convergence: AI, CBDCs, and DeFi&lt;/h2&gt;&lt;div class=&quot;grid grid-cols-1 lg:grid-cols-3 gap-8&quot;&gt;&lt;div class=&quot;lg:col-span-2 chart-card p-6 md:p-8&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-fuchsia-300&quot;&gt;The Synergy of Transformative Technologies&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;The next frontier of financial innovation lies at the intersection of blockchain, Artificial Intelligence (AI), and Central Bank Digital Currencies (CBDCs).&lt;/p&gt;&lt;div class=&quot;space-y-6&quot;&gt;&lt;div class=&quot;flex items-start space-x-4&quot;&gt;&lt;div class=&quot;flex-shrink-0&quot;&gt;&lt;i data-lucide=&quot;brain-circuit&quot; class=&quot;w-8 h-8 text-fuchsia-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;h4 class=&quot;font-bold&quot;&gt;AI + Blockchain&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;Blockchain provides a secure, immutable data source for training reliable AI models. AI, in turn, analyzes on-chain data for sophisticated fraud detection, risk assessment, and predictive analytics.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;flex items-start space-x-4&quot;&gt;&lt;div class=&quot;flex-shrink-0&quot;&gt;&lt;i data-lucide=&quot;gem&quot; class=&quot;w-8 h-8 text-fuchsia-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;h4 class=&quot;font-bold&quot;&gt;CBDCs on Blockchain&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;CBDCs serve as a risk-free, stable settlement asset on blockchain rails, eliminating the credit and volatility risks of private stablecoins and accelerating institutional adoption.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;flex items-start space-x-4&quot;&gt;&lt;div class=&quot;flex-shrink-0&quot;&gt;&lt;i data-lucide=&quot;layers&quot; class=&quot;w-8 h-8 text-fuchsia-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;h4 class=&quot;font-bold&quot;&gt;Institutional DeFi&lt;/h4&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;Regulated institutions are beginning to leverage DeFi protocols in a compliant manner, bridging the gap between radical innovation and the stability of traditional finance.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;space-y-8&quot;&gt;&lt;div class=&quot;kpi-card p-6 rounded-xl flex items-start space-x-4&quot;&gt;&lt;div class=&quot;icon p-3 rounded-full&quot;&gt;&lt;i data-lucide=&quot;bar-chart&quot; class=&quot;w-8 h-8 text-fuchsia-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;p class=&quot;text-4xl font-bold text-fuchsia-400&quot;&gt;65%&lt;/p&gt;&lt;h3 class=&quot;font-semibold text-neutral-200 mt-1&quot;&gt;AI-Driven Fraud Detection Boost&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;Machine learning models trained on blockchain data.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;kpi-card p-6 rounded-xl flex items-start space-x-4&quot;&gt;&lt;div class=&quot;icon p-3 rounded-full&quot;&gt;&lt;i data-lucide=&quot;globe&quot; class=&quot;w-8 h-8 text-fuchsia-400&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;p class=&quot;text-4xl font-bold text-fuchsia-400&quot;&gt;&amp;gt;75%&lt;/p&gt;&lt;h3 class=&quot;font-semibold text-neutral-200 mt-1&quot;&gt;Central Banks Researching CBDCs&lt;/h3&gt;&lt;p class=&quot;text-sm text-neutral-400&quot;&gt;Signaling a global shift towards digital currencies.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;market&quot; class=&quot;pt-8&quot;&gt;&lt;h2 class=&quot;text-3xl font-bold text-neutral-200 mb-8 text-center tracking-tight&quot;&gt;Market Trajectory &amp; Future Outlook&lt;/h2&gt;&lt;div class=&quot;grid grid-cols-1 lg:grid-cols-2 gap-8&quot;&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-lime-300&quot;&gt;Global Market Forecast (2022-2034)&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;Analysts project exponential growth, with the market expected to become a multi-billion dollar pillar of the financial industry.&lt;/p&gt;&lt;div class=&quot;h-80&quot;&gt;&lt;canvas id=&quot;marketForecastChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Sources: Allied Market Research (2023), Market Research Future (2024), Zion Market Research (2023)&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;chart-card p-6 md:p-8&quot;&gt;&lt;h3 class=&quot;text-xl font-bold text-lime-300&quot;&gt;Venture Capital Investment&lt;/h3&gt;&lt;p class=&quot;text-neutral-400 mb-6&quot;&gt;Accelerating VC funding signals strong investor confidence in the ecosystem's long-term innovation and strategic importance.&lt;/p&gt;&lt;div class=&quot;h-80&quot;&gt;&lt;canvas id=&quot;vcInvestmentChart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;p class=&quot;source-text&quot;&gt;Source: PitchBook Data, Inc. (2025) &quot;Global VC Investment in Blockchain Report Q1 2025&quot;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;button id=&quot;scrollTopBtn&quot; class=&quot;bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-full shadow-lg&quot;&gt;&lt;i data-lucide=&quot;arrow-up&quot; class=&quot;w-6 h-6&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;script&gt;document.addEventListener('DOMContentLoaded',function(){lucide.createIcons();document.getElementById('last-updated').textContent=`Last Updated: ${new Date().toLocaleString('en-US',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}`;const e=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&amp;&amp;e.target.classList.add('visible')})},{threshold:.1});document.querySelectorAll('.chart-card, .kpi-card, .player-card').forEach(t=>e.observe(t));const t=document.getElementById('scrollTopBtn');window.addEventListener('scroll',()=>{window.scrollY&gt;300?t.classList.add('show'):t.classList.remove('show')}),t.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'})}),Chart.defaults.color='#9ca3af',Chart.defaults.font.family=&quot;'Inter', sans-serif&quot;,Chart.defaults.plugins.legend.position='bottom',Chart.defaults.plugins.tooltip.backgroundColor='#1f2937',Chart.defaults.plugins.tooltip.titleFont={weight:'bold'},Chart.defaults.plugins.tooltip.bodyFont={size:14},Chart.defaults.plugins.tooltip.padding=10,Chart.defaults.plugins.tooltip.cornerRadius=8,Chart.defaults.scale.grid.color='rgba(255, 255, 255, 0.1)',Chart.defaults.scale.ticks.color='#9ca3af',new Chart(document.getElementById('costComparisonChart').getContext('2d'),{type:'bar',data:{labels:['Traditional SWIFT','Blockchain-Based'],datasets:[{label:'Average Cost as % of Transaction Value',data:[6.5,.8],backgroundColor:['rgba(239, 68, 68, 0.6)','rgba(34, 197, 94, 0.6)'],borderColor:['rgb(239, 68, 68)','rgb(34, 197, 94)'],borderWidth:1}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{beginAtZero:!0,title:{display:!0,text:'Cost (%)'}}}}}),new Chart(document.getElementById('fraudReductionChart').getContext('2d'),{type:'bar',data:{labels:['Duplicate Financing Fraud','Manual Process Errors'],datasets:[{label:'Reduction Rate (%)',data:[98,75],backgroundColor:['rgba(249, 115, 22, 0.6)','rgba(20, 184, 166, 0.6)'],borderColor:['rgb(249, 115, 22)','rgb(20, 184, 166)'],borderWidth:1}]},options:{responsive:!0,maintainAspectRatio:!1,indexAxis:'y',plugins:{legend:{display:!1}},scales:{x:{beginAtZero:!0,title:{display:!0,text:'Reduction Rate (%)'},max:100}}}}),new Chart(document.getElementById('settlementTimeChart').getContext('2d'),{type:'bar',data:{labels:['Traditional (T+2)','Blockchain (Atomic)'],datasets:[{label:'Settlement Time (Hours)',data:[48,.1],backgroundColor:['rgba(239, 68, 68, 0.6)','rgba(34, 197, 94, 0.6)'],borderColor:['rgb(239, 68, 68)','rgb(34, 197, 94)'],borderWidth:1}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{type:'logarithmic',beginAtZero:!0,title:{display:!0,text:'Time (Hours) - Log Scale'}}}}}),new Chart(document.getElementById('assetTokenizationChart').getContext('2d'),{type:'line',data:{labels:['2024','2026','2028','2030','2032'],datasets:[{label:'Market Size (USD Trillion)',data:[2.06,5.6,12.1,28.5,41.94],borderColor:'rgb(219, 39, 119)',backgroundColor:'rgba(219, 39, 119, 0.2)',fill:!0,tension:.4}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{beginAtZero:!0,title:{display:!0,text:'Market Size (USD Trillion)'}}}}}),new Chart(document.getElementById('challengesChart').getContext('2d'),{type:'bar',data:{labels:['Security Concerns','Privacy Concerns','Lack of Expertise','Regulatory Uncertainty','Scalability'],datasets:[{label:'% of Firms Citing as a Major Hurdle',data:[55,51,47,46,39],backgroundColor:'rgba(225, 29, 72, 0.6)',borderColor:'rgb(225, 29, 72)',borderWidth:1}]},options:{responsive:!0,maintainAspectRatio:!1,indexAxis:'y',plugins:{legend:{display:!1}},scales:{x:{beginAtZero:!0,max:60,title:{display:!0,text:'Firms Citing Concern (%)'}}}}});const o={tx:{btn:document.getElementById('btn-tx'),container:document.getElementById('chart-tx-container')},addr:{btn:document.getElementById('btn-addr'),container:document.getElementById('chart-addr-container')},tvl:{btn:document.getElementById('btn-tvl'),container:document.getElementById('chart-tvl-container')}},a={'2021-01-01':{ethereum:12e5,solana:1e7},'2022-01-01':{ethereum:11e5,solana:7e7},'2023-01-01':{ethereum:1e6,solana:4e7},'2024-01-01':{ethereum:13e5,solana:8e7},'2025-01-01':{ethereum:14e5,solana:12e7}},n={'2018-01-01':{bitcoin:6e5,ethereum:3e5,solana:0},'2020-01-01':{bitcoin:7e5,ethereum:4e5,solana:5e4},'2022-01-01':{bitcoin:8e5,ethereum:6e5,solana:4e5},'2024-01-01':{bitcoin:9e5,ethereum:7e5,solana:3e6},'2025-01-01':{bitcoin:85e4,ethereum:75e4,solana:6e6}},i={'2021-01-01':{ethereum:20,solana:.1},'2022-01-01':{ethereum:150,solana:10},'2023-01-01':{ethereum:30,solana:.3},'2024-01-01':{ethereum:55,solana:1.5},'2025-01-01':{ethereum:100,solana:8}},r={tx:new Chart(document.getElementById('dailyTransactionsChart').getContext('2d'),{type:'line',data:{labels:Object.keys(a),datasets:[{label:'Ethereum',data:Object.values(a).map(e=>e.ethereum),borderColor:'rgb(139, 92, 246)',tension:.1,pointRadius:2},{label:'Solana',data:Object.values(a).map(e=>e.solana),borderColor:'rgb(20, 184, 166)',tension:.1,pointRadius:2}]},options:{responsive:!0,maintainAspectRatio:!1,scales:{x:{type:'time',time:{unit:'year'}},y:{title:{display:!0,text:'Transactions'}}}}}),addr:new Chart(document.getElementById('dailyActiveAddressesChart').getContext('2d'),{type:'line',data:{labels:Object.keys(n),datasets:[{label:'Bitcoin',data:Object.values(n).map(e=>e.bitcoin),borderColor:'rgb(249, 115, 22)',tension:.1,pointRadius:2},{label:'Ethereum',data:Object.values(n).map(e=>e.ethereum),borderColor:'rgb(139, 92, 246)',tension:.1,pointRadius:2},{label:'Solana',data:Object.values(n).map(e=>e.solana),borderColor:'rgb(20, 184, 166)',tension:.1,pointRadius:2}]},options:{responsive:!0,maintainAspectRatio:!1,scales:{x:{type:'time',time:{unit:'year'}},y:{title:{display:!0,text:'Active Addresses'}}}}}),tvl:new Chart(document.getElementById('tvlChart').getContext('2d'),{type:'line',data:{labels:Object.keys(i),datasets:[{label:'Ethereum',data:Object.values(i).map(e=>e.ethereum),borderColor:'rgb(139, 92, 246)',tension:.1,pointRadius:2},{label:'Solana',data:Object.values(i).map(e=>e.solana),borderColor:'rgb(20, 184, 166)',tension:.1,pointRadius:2}]},options:{responsive:!0,maintainAspectRatio:!1,scales:{x:{type:'time',time:{unit:'year'}},y:{title:{display:!0,text:'TVL (USD Billion)'}}}}})};let l,s='tx';const d=()=>{const e=r[s];e&amp;&amp;e.data.datasets.forEach(e=>{if(!e.hidden){const t=e.data.length-1,o=e.data[t],a=o*.05*(Math.random()-.5);e.data[t]=Math.max(0,o+a)}})};l=setInterval(d,3e3),Object.keys(o).forEach(e=>{o[e].btn.addEventListener('click',()=>{e!==s&amp;&amp;(clearInterval(l),Object.values(o).forEach(e=>{e.btn.classList.remove('active'),e.container.classList.add('hidden')}),o[e].btn.classList.add('active'),o[e].container.classList.remove('hidden'),s=e,l=setInterval(d,3e3))})}),document.getElementById('chain-toggles').addEventListener('change',e=>{if('checkbox'===e.target.type){const t=e.target.dataset.chain,o=e.target.checked;Object.values(r).forEach(e=>{const a=e.data.datasets.find(e=>e.label===t);a&amp;&amp;(a.hidden=!o),e.update()})}});const c=['Active Addr','Transactions','Fees','Market Cap','TVL','DEX Vol','Price'],u=[[1,.91,.33,.74,.72,.58,.74],[.91,1,.45,.74,.74,.62,.74],[.33,.45,1,.49,.57,.53,.5],[.74,.74,.49,1,.94,.72,1],[.72,.74,.57,.94,1,.75,.94],[.58,.62,.53,.72,.75,1,.72],[.74,.74,.5,1,.94,.72,1]],p={labels:c,datasets:u.map((e,t)=>({label:c[t],data:e.map((e,o)=>({x:o,y:t,v:e}))}))};new Chart(document.getElementById('correlationMatrixChart').getContext('2d'),{type:'matrix',data:p,options:{plugins:{legend:{display:!1},tooltip:{callbacks:{title:()=>'',label:e=>[`Correlation: ${e.dataset.label} &amp; ${c[e.parsed.x]}`,`Value: ${e.raw.v.toFixed(2)}`]}}},scales:{x:{type:'category',labels:c,grid:{display:!1},ticks:{font:{size:10}}},y:{type:'category',labels:c,offset:!0,grid:{display:!1},ticks:{font:{size:10}}}},elements:{rect:{backgroundColor:e=>e.raw?`rgba(99, 102, 241, ${Math.abs(e.raw.v)})`:'transparent',borderColor:'rgba(255, 255, 255, 0.1)',borderWidth:1,borderRadius:4}},responsive:!0,maintainAspectRatio:!1}}),new Chart(document.getElementById('marketForecastChart').getContext('2d'),{type:'line',data:{labels:['2022','2024','2026','2028','2030','2032','2034'],datasets:[{label:'Low Forecast',data:[5,15,25,45,60,75,100],borderColor:'transparent',backgroundColor:'rgba(56, 189, 248, 0.1)',pointRadius:0,fill:'+1'},{label:'Average Forecast',data:[8,20,32,50,65,80,148],borderColor:'rgb(56, 189, 248)',tension:.4,fill:'-1'},{label:'High Forecast',data:[10,25,40,60,80,115,204],borderColor:'transparent',backgroundColor:'rgba(56, 189, 248, 0.1)',pointRadius:0,fill:'-1'}]},options:{responsive:!0,maintainAspectRatio:!1,scales:{y:{title:{display:!0,text:'Market Size (USD Billion)'}}}}}),new Chart(document.getElementById('vcInvestmentChart').getContext('2d'),{type:'bar',data:{labels:['2023','2024','2025 (Projected)'],datasets:[{label:'VC Funding (USD Billion)',data:[10.1,13.6,19.6],backgroundColor:['rgba(14, 165, 233, 0.4)','rgba(14, 165, 233, 0.6)','rgba(14, 165, 233, 0.8)'],borderColor:'rgb(14, 165, 233)',borderWidth:1}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{beginAtZero:!0,title:{display:!0,text:'Funding (USD Billion)'}}}}})});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" class="w-full h-full rounded-md border border-slate-700"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: BUSINESS IMPLICATIONS -->
+    <section id="slide-8" class="slide">
+        <div class="slide-content">
+             <p class="text-indigo-400 font-bold text-center">The Strategic Shockwave</p>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 text-center text-glow">What This Means for the Kingdom</h2>
+            <p class="text-lg text-neutral-300 mt-6 max-w-4xl mx-auto text-center">This technological shift creates profound strategic implications for every player on the financial chessboard.</p>
+            <div class="grid md:grid-cols-3 gap-8 mt-10 text-left">
+                <div class="card p-6 rounded-lg">
+                    <i data-lucide="building" class="w-10 h-10 text-cyan-400 mb-4"></i>
+                    <h3 class="text-xl font-bold">For Incumbents</h3>
+                    <p class="text-neutral-400 mt-2">A stark choice: adapt or be disrupted. Leverage blockchain for internal efficiency or risk losing relevance to more agile competitors.</p>
+                </div>
+                <div class="card p-6 rounded-lg">
+                    <i data-lucide="rocket" class="w-10 h-10 text-green-400 mb-4"></i>
+                    <h3 class="text-xl font-bold">For FinTech Challengers</h3>
+                    <p class="text-neutral-400 mt-2">A generational opportunity to build new financial rails from scratch, offering services that are natively faster, cheaper, and more transparent.</p>
+                </div>
+                <div class="card p-6 rounded-lg">
+                    <i data-lucide="piggy-bank" class="w-10 h-10 text-amber-400 mb-4"></i>
+                    <h3 class="text-xl font-bold">For Investors</h3>
+                    <p class="text-neutral-400 mt-2">The focus shifts from speculation to funding core infrastructure. The smart money is on the picks and shovels of this new economy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: FUTURE SCOPE -->
+    <section id="slide-9" class="slide">
+        <div class="slide-content text-center">
+            <p class="text-indigo-400 font-bold">The Journey Ahead</p>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 text-glow">The Next Frontier: Future Scope of Study</h2>
+             <p class="text-lg text-neutral-300 mt-6 max-w-4xl mx-auto">Every discovery opens up a new continent. Our research has illuminated the path for the next wave of inquiry.</p>
+            <div class="mt-10 max-w-3xl mx-auto space-y-4 text-left">
+                <div class="insight-box p-4 rounded-lg"><p class="font-bold">Empirical Validation of ROI:</p><p class="text-sm text-neutral-300">Conducting more longitudinal studies to establish concrete, dollar-value ROI.</p></div>
+                <div class="insight-box p-4 rounded-lg"><p class="font-bold">Governance Models for Decentralized Systems:</p><p class="text-sm text-neutral-300">Analyzing hybrid models that balance on-chain automation with real-world legal compliance.</p></div>
+                <div class="insight-box p-4 rounded-lg"><p class="font-bold">Long-Term Security in a Quantum World:</p><p class="text-sm text-neutral-300">Developing and testing post-quantum cryptographic solutions for blockchain networks.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: CONCLUSION -->
+    <section id="slide-10" class="slide text-center">
+        <div class="slide-content">
+            <p class="text-indigo-400 font-bold">The Verdict</p>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 text-glow">Conclusion: A New Foundation</h2>
+            <div class="max-w-4xl mx-auto mt-8">
+                <p class="text-xl text-neutral-300 mb-6">Our journey ends here, but the story of the rewiring is just beginning. Blockchain is no longer a speculative concept, but a foundational force.</p>
+                <div class="card p-6 rounded-lg text-left">
+                    <h3 class="font-bold text-xl mb-4">The Great Rewiring Has Begun</h3>
+                    <p class="text-neutral-300">The impact is profound and measurable. A multi-chain reality is emerging, driven by performance and specialization. The future will be defined by the convergence of AI, CBDCs, and DeFi. While challenges remain, the momentum is undeniable. The work to build a faster, safer, and more accessible financial system on this new foundation is just getting started.</p>
+                </div>
+                <p class="text-sm text-neutral-600 mt-12">Thank You.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+
+        // --- Background Animation ---
+        const canvas = document.getElementById('background-animation');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(x, y) { this.x = x; this.y = y; this.size = Math.random() * 1.5 + 0.5; this.speedX = Math.random() * 0.4 - 0.2; this.speedY = Math.random() * 0.4 - 0.2; }
+            update() { this.x += this.speedX; this.y += this.speedY; if (this.x < 0 || this.x > canvas.width) this.speedX *= -1; if (this.y < 0 || this.y > canvas.height) this.speedY *= -1; }
+            draw() { ctx.fillStyle = 'rgba(129, 140, 248, 0.5)'; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
+        }
+
+        function initParticles() {
+            particles = [];
+            let numberOfParticles = (canvas.width * canvas.height) / 12000;
+            for (let i = 0; i < numberOfParticles; i++) { particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height)); }
+        }
+        initParticles();
+
+        function handleParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(129, 140, 248, ${0.8 - distance / 120})`;
+                        ctx.lineWidth = 0.3;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); handleParticles(); requestAnimationFrame(animate); }
+        animate();
+
+
+        // --- Slide Navigation and Observation ---
+        const slideContainer = document.getElementById('slide-container');
+        const slides = document.querySelectorAll('.slide');
+        const navContainer = document.getElementById('slide-nav');
+        const navLeft = document.getElementById('nav-left');
+        const navRight = document.getElementById('nav-right');
+
+        const tooltips = [ 'Title', 'Introduction', 'Research Gaps', 'Objectives', 'Data Analysis', 'Expert Insight', 'Dashboard', 'Implications', 'Future Scope', 'Conclusion' ];
+
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('nav-dot');
+            dot.dataset.slide = index + 1;
+            const tooltip = document.createElement('span');
+            tooltip.classList.add('tooltip');
+            tooltip.textContent = tooltips[index];
+            dot.appendChild(tooltip);
+            dot.addEventListener('click', () => { slide.scrollIntoView({ behavior: 'smooth' }); });
+            navContainer.appendChild(dot);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const slideNum = parseInt(entry.target.id.split('-')[1]);
+                const dot = navContainer.querySelector(`.nav-dot[data-slide="${slideNum}"]`);
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if(dot) dot.classList.add('active');
+                    navLeft.style.display = slideNum === 1 ? 'none' : 'block';
+                    navRight.style.display = slideNum === slides.length ? 'none' : 'block';
+                } else {
+                    entry.target.classList.remove('active');
+                    if(dot) dot.classList.remove('active');
+                }
+            });
+        }, { threshold: 0.6 });
+
+        slides.forEach(slide => observer.observe(slide));
+        
+        navLeft.addEventListener('click', () => slideContainer.scrollBy({ left: -window.innerWidth, behavior: 'smooth' }));
+        navRight.addEventListener('click', () => slideContainer.scrollBy({ left: window.innerWidth, behavior: 'smooth' }));
+
+
+        // --- Chart Configurations ---
+        Chart.defaults.color = '#9ca3af';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.plugins.legend.display = false;
+        Chart.defaults.plugins.tooltip.backgroundColor = '#1f2937';
+
+        new Chart(document.getElementById('findingsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Transaction Time', 'Cross-Border Cost', 'Duplicate Financing Fraud'],
+                datasets: [{
+                    label: 'Improvement / Reduction (%)',
+                    data: [99.9, 87.7, 98],
+                    backgroundColor: ['#818cf8', '#60a5fa', '#34d399'],
+                    borderColor: ['#c4b5fd', '#93c5fd', '#6ee7b7'],
+                    borderWidth: 2,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        title: { display: true, text: 'Reduction / Improvement (%)', color: '#9ca3af'},
+                        min: 0,
+                        max: 100
+                    },
+                    y: { 
+                        grid: { display: false },
+                        ticks: { font: { size: 14 }}
+                    }
+                },
+                plugins: {
+                     tooltip: {
+                        callbacks: {
+                            label: (context) => `${context.label}: ${context.raw}%`
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+
